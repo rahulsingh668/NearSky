@@ -57,3 +57,33 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+
+  # Every successful push to main or improvements-1.6 replaces the "tv-latest" pre-release, so
+  # tools/update-tv.sh always finds the newest build at one fixed, public download address.
+  publish-tv-latest:
+    needs: build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/improvements-1.6')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: tv-latest
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NearSky-${{ github.sha }}
+          path: apk
+
+      - name: Replace the tv-latest pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cp apk/debug/app-debug.apk NearSky.apk
+          short="${GITHUB_SHA::7}"
+          gh release delete tv-latest -R "$REPO" --cleanup-tag --yes 2>/dev/null || true
+          gh release create tv-latest NearSky.apk -R "$REPO" --target "$GITHUB_SHA" --prerelease \
+            --title "TV latest · ${GITHUB_REF_NAME} · ${short}" \
+            --notes "Newest build of ${GITHUB_REF_NAME} (${short}) for testing on the TV. Install with tools/update-tv.sh. Debug-signed; replaced on every push."

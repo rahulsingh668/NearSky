@@ -196,3 +196,13 @@ Enrichment scans allow at most six pending candidates before using cache-only ch
 ## Version 1.6.1 — version in the footer
 
 The bottom-right corner shows the running version and build commit, for example `v1.6.1 · 3f2a9c1` (`local` for builds made outside GitHub Actions).
+
+### Testing new builds on the TV
+
+Every successful push to `main` or `improvements-1.6` replaces the **tv-latest** pre-release on the Releases page. To install it on the TV (needs only `curl` and `adb` on your computer):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rahulsingh668/NearSky/improvements-1.6/tools/update-tv.sh | bash
+```
+
+The TV address defaults to `192.168.1.8:5555`; pass another as an argument (`… | bash -s 192.168.1.20:5555`) or set `NEARSKY_TV`. If the new build's signing key differs from the installed app's, the script removes the old app first, which clears its settings. The footer's commit shows which build is running.
