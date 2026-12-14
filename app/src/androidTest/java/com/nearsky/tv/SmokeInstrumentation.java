@@ -162,6 +162,24 @@ public final class SmokeInstrumentation extends Instrumentation {
                     }
             }
             companyMetadata.stop();
+            try (java.io.InputStream page = getTargetContext().getAssets().open("phone-setup.html")) {
+                java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[4096];
+                int n;
+                while ((n = page.read(buffer)) != -1) bytes.write(buffer, 0, n);
+                check(
+                    bytes.toString("UTF-8").contains("__NEARSKY_SETTINGS__"),
+                    "Phone setup page is bundled with its settings placeholder"
+                );
+            }
+            check(Settings.load(getTargetContext()).units != null, "Saved settings load with display options");
+            check(
+                io.nayuki.qrcodegen.QrCode.encodeText(
+                    "http://192.168.1.20:8737/abcdefghjk",
+                    io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM
+                ).size >= 21,
+                "QR code encodes a phone setup address"
+            );
             FlightRoute.Airport india = new FlightRoute.Airport(
                 new JSONObject("{\"iata_code\":\"DEL\",\"country_iso_name\":\"IN\",\"country_name\":\"India\"}")
             );

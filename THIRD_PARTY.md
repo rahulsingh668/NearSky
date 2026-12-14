@@ -21,3 +21,11 @@ Operator identifiers and flight metadata come from the providers described in RE
 ## Static airline research inventory
 
 `data/airlines/` includes normalized Wikidata structured data (CC0), factual FAA company-code assignments and an AviationShop CC0 major-carrier starting set. See [source notes](data/airlines/README.md) and `sources.json` for URLs, date, hashes and limitations. These data notes do not license live positions, routes, photographs or airline marks. No claim of an exhaustive current active-airline register is made.
+
+## QR Code generator (Nayuki)
+
+QR codes for phone setup: Project Nayuki's QR Code generator library, Java version, vendored unmodified from https://github.com/nayuki/QR-Code-generator (commit 9a217d4) as `app/src/main/java/io/nayuki/qrcodegen/` (BitBuffer, DataTooLongException, QrCode, QrSegment). MIT License; the full notice is in each source file header and in `app/src/main/assets/LICENSE-qrcodegen.txt`.
+
+## Phone setup page and place search
+
+The phone setup page (`app/src/main/assets/phone-setup.html`) is served by the TV and loads Leaflet 1.9.4 (BSD-2-Clause) from unpkg.com and map tiles from OpenStreetMap (© OpenStreetMap contributors, ODbL) in the phone's browser; neither is bundled. City search uses the Open-Meteo geocoding API, based on GeoNames data (CC BY 4.0), with attribution shown in the app.

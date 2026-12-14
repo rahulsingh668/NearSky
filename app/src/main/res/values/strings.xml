@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Display: header and status. Format templates use java.util.Formatter with Locale.US. -->
+    <string name="header_radius">YOUR LOCAL SKY  /  %1$s %2$s RADIUS</string>
+    <string name="status_demo">DEMO · SAMPLE FLIGHTS</string>
+    <string name="status_delayed">FEED DELAYED</string>
+    <string name="status_connecting">CONNECTING</string>
+    <string name="status_live">LIVE</string>
+    <string name="status_in_view">%1$s  /  %2$02d IN VIEW</string>
+
+    <!-- Display: empty cards and footer -->
+    <string name="empty_listening">Listening to the sky</string>
+    <string name="empty_waiting">Waiting for fresh positions</string>
+    <string name="empty_checking">Checking flight details</string>
+    <string name="empty_none">No more complete flights</string>
+    <string name="empty_hint_demo">Fresh airborne positions appear here</string>
+    <string name="empty_hint_live">Flights with missing details are hidden</string>
+    <string name="empty_radius">Your selected radius stays in effect</string>
+    <string name="footer_source">POSITION DATA  adsb.fi  ·  15 SEC REFRESH</string>
+    <string name="footer_credit">Developed by Rahul Singh © 2026.</string>
+    <string name="footer_demo">Sample positions · return to Live from the menu</string>
+    <string name="footer_error">Connection interrupted · fresh positions only</string>
+
+    <!-- Display: flight card -->
+    <string name="rank_nearest">01  NEAREST</string>
+    <string name="rank_nearby">%02d  NEARBY</string>
+    <string name="country_unknown">COUNTRY UNKNOWN</string>
+    <string name="route_unknown">ROUTE UNKNOWN</string>
+    <string name="photo_credit">Photo: Airport-data.com via adsbdb</string>
+    <string name="label_origin">ORIGIN</string>
+    <string name="label_destination">DESTINATION</string>
+    <string name="route_demo">Routes appear for live flights</string>
+    <string name="route_loading">Looking up route…</string>
+    <string name="route_unavailable">Route unavailable</string>
+    <string name="look_up">LOOK %1$s · %2$.0f° UP</string>
+    <string name="look_overhead">LOOK STRAIGHT UP</string>
+    <string name="look_low">LOW ON HORIZON · %1$s</string>
+    <string name="label_altitude">ALTITUDE</string>
+    <string name="trend_climbing">CLIMBING</string>
+    <string name="trend_descending">DESCENDING</string>
+    <string name="label_speed">GROUND SPEED</string>
+    <string name="label_speed_heading">GROUND SPEED · HDG %1$03.0f°</string>
+    <string name="label_registration">REGISTRATION</string>
+    <string name="label_closest">CLOSEST PASS</string>
+    <string name="closest_away">Moving away</string>
+    <string name="closest_when">CLOSEST · %1$s IN %2$s</string>
+    <string name="closest_later">CLOSEST · %1$s IN 60+ MIN</string>
+    <string name="a11y_flight">%1$s, %2$s away, altitude %3$s, ground speed %4$s.</string>
+    <string name="a11y_route">From %1$s %2$s to %3$s %4$s.</string>
+
+    <!-- Settings panel -->
+    <string name="panel_title">NEARSKY</string>
+    <string name="panel_hint">Your nearby sky.\nThree aircraft, live.</string>
+    <string name="action_preview">Full-screen preview</string>
+    <string name="action_location">Location &amp; radius</string>
+    <string name="action_phone">Set up from your phone</string>
+    <string name="action_display">Display options</string>
+    <string name="action_demo">Try sample flights</string>
+    <string name="action_live">Switch to live</string>
+    <string name="action_screensaver">Set as screensaver</string>
+    <string name="action_sources">Sources &amp; photo credits</string>
+    <string name="panel_footer">Use the settings icon, OK, Back\nor Menu to open this panel.</string>
+
+    <!-- Location dialog -->
+    <string name="location_title">Location &amp; radius</string>
+    <string name="location_help">Search for your city, pick a preset, or enter coordinates. The name is a display label; coordinates are the centre of your search.</string>
+    <string name="location_search">Search for a city</string>
+    <string name="location_presets">Choose a preset city</string>
+    <string name="location_name">Location name</string>
+    <string name="location_lat">Latitude (−90 to 90)</string>
+    <string name="location_lon">Longitude (−180 to 180)</string>
+    <string name="location_radius">Radius in kilometres (1–200)</string>
+    <string name="location_photos">Prefer photos instead of custom SVG liveries</string>
+    <string name="location_invalid_title">Check your location</string>
+    <string name="location_invalid">Enter a location name of up to 40 characters, latitude from −90 to 90, longitude from −180 to 180, and radius from 1 to 200 km.</string>
+    <string name="presets_title">Choose a city centre</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="close">Close</string>
+
+    <!-- City search -->
+    <string name="search_title">Search for a city</string>
+    <string name="search_hint">City or town name</string>
+    <string name="search_action">Search</string>
+    <string name="search_working">Searching…</string>
+    <string name="search_none">No places found. Try a different spelling or a nearby larger town.</string>
+    <string name="search_failed">Search is unavailable right now. Check the TV\'s internet connection or enter coordinates.</string>
+    <string name="search_results">Choose your place</string>
+    <string name="search_credit">Place search by Open-Meteo (open-meteo.com), using GeoNames data.</string>
+
+    <!-- Display options -->
+    <string name="display_title">Display options</string>
+    <string name="display_units">Units</string>
+    <string name="display_night">Dim the screen from 10 PM to 6 AM</string>
+
+    <!-- Phone setup -->
+    <string name="phone_title">Set up from your phone</string>
+    <string name="phone_help">Scan this code with a phone on the same Wi-Fi network as the TV, then tap your home on the map and save. Keep this window open until the TV confirms.</string>
+    <string name="phone_address">Or open: %1$s</string>
+    <string name="phone_no_network">The TV has no local network address. Connect it to Wi-Fi or Ethernet and try again.</string>
+    <string name="phone_failed">The phone setup page could not start on this TV.</string>
+    <string name="phone_saved">Saved %1$s from your phone.</string>
+
+    <!-- Screensaver and sources -->
+    <string name="screensaver_title">Select NearSky on your TV</string>
+    <string name="screensaver_help">Open TV Settings → Screen saver / Ambient Mode and select NearSky. Some Google TVs hide third-party selection; the included setup guide has the ADB commands. You can always use Full-screen preview here.</string>
+    <string name="sources_title">Sources &amp; photo credits</string>
+    <string name="sources_body">Live positions: https://adsb.fi\nAPI: https://github.com/adsbfi/opendata\n\nRoutes, airline names, aircraft metadata &amp; photo lookup: https://adsbdb.com\nPhotos: Airport-data.com, copyright their respective photographers. Images are reference photos of the registered aircraft, not live photographs.\n\nPlace search: Open-Meteo geocoding (https://open-meteo.com), based on GeoNames data, CC BY 4.0.\n\nSVG liveries: hand-redrawn representative airline schemes with enlarged English lettering and simplified tail motifs. These are not official brand master assets or confirmation of the paint on a particular aircraft. Other operator codes retain labeled concept artwork. SVG rendering: AndroidSVG 1.4, Apache 2.0; lettering outlines use Liberation fonts; QR codes: Nayuki QR Code generator, MIT. Bundled license notices accompany the source.\n\nLocation stays on this device and its coordinates are sent to the flight provider to search nearby aircraft. Flight callsigns are sent to adsbdb for reference routes; missing routes are never inferred. Searched place names are sent to Open-Meteo. No account or GPS permission is required.\n\nCurrent image sources:\n</string>
+</resources>

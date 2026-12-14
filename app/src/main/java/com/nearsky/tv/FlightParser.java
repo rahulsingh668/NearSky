@@ -20,6 +20,9 @@ final class FlightParser {
             JSONObject a = aircraft.optJSONObject(i);
             if (a == null) continue;
             double alt = a.optDouble("alt_baro", a.optDouble("alt_geom", Double.NaN));
+            double rate = a.optDouble("baro_rate", a.optDouble("geom_rate", Double.NaN));
+            // readsb dbFlags: bit 0 marks military aircraft in the provider database.
+            boolean military = (a.optInt("dbFlags", 0) & 1) != 0;
             result.add(
                 new Flight(
                     a.optString("hex", ""),
@@ -33,7 +36,11 @@ final class FlightParser {
                     a.optDouble("gs", Double.NaN),
                     a.optDouble("track", Double.NaN),
                     a.optDouble("seen_pos", Double.NaN) + Math.max(0, feedAge),
-                    "ground".equals(a.optString("alt_baro", ""))
+                    "ground".equals(a.optString("alt_baro", "")),
+                    a.optString("squawk", ""),
+                    rate,
+                    a.optString("category", ""),
+                    military
                 )
             );
         }
