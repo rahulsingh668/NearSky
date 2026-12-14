@@ -27,6 +27,8 @@ public final class FlightView extends View {
         CARD_W = 576,
         IMAGE_BOTTOM = 490;
     private static final long TICK_MS = 500;
+    /** For example "v1.6.1 · 3f2a9c1"; "local" for builds made outside CI. */
+    static final String VERSION_LABEL = "v" + BuildConfig.VERSION_NAME + " · " + BuildConfig.COMMIT;
 
     /** Everything a card needs, resolved off the draw path. */
     static final class Card {
@@ -446,6 +448,7 @@ public final class FlightView extends View {
         }
         text(c, ctx.getString(R.string.footer_source), 148, 1008, 18, MUTED, regular);
         textRight(c, ctx.getString(R.string.footer_credit), 1856, 1008, 17, MUTED, regular);
+        textRight(c, VERSION_LABEL, 1856, 1040, 15, MUTED, mono);
         if (demo || error != null) {
             text(c, ctx.getString(demo ? R.string.footer_demo : R.string.footer_error), 148, 1040, 16, MUTED, regular);
         }

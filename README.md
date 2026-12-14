@@ -1,6 +1,6 @@
 # NearSky for Android TV / Google TV
 
-Developed by **Rahul Singh** · Current version: **1.6.0**
+Developed by **Rahul Singh** · Current version: **1.6.1**
 
 **[Step-by-step how-to guide](docs/HOW_TO.md)** — build from source, install on a TV, configure location and radius, enable the screensaver, customize liveries and troubleshoot.
 
@@ -36,7 +36,7 @@ With Android Platform Tools on your computer, enable Developer Options and the T
 adb pair TV_IP:PAIRING_PORT
 adb connect TV_IP:DEBUGGING_PORT
 adb devices
-adb install -r NearSky-v1.6.0-debug.apk
+adb install -r NearSky-v1.6.1-debug.apk
 adb shell am start -n com.nearsky.tv/.MainActivity
 ```
 
@@ -192,3 +192,7 @@ Enrichment scans allow at most six pending candidates before using cache-only ch
 - **Display options.** Units (default unchanged) and night dimming from 10 PM to 6 AM.
 - **Display robustness.** Flight selection and lookups no longer run inside drawing; the screen redraws from a snapshot. Accessibility descriptions update only when flights change or every 30 seconds. Corrupt saved settings fall back to defaults instead of stopping the screensaver. A slow whole-layout orbit reduces burn-in.
 - **Maintenance.** Java sources are formatted, user-facing text lives in `strings.xml`, JVM unit tests cover the core logic, and GitHub Actions builds, lints and tests every push and publishes tagged releases.
+
+## Version 1.6.1 — version in the footer
+
+The bottom-right corner shows the running version and build commit, for example `v1.6.1 · 3f2a9c1` (`local` for builds made outside GitHub Actions).
