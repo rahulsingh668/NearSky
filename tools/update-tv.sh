@@ -15,28 +15,28 @@ PACKAGE="com.nearsky.tv"
 command -v adb >/dev/null || { echo "adb not found. Install Android platform-tools first."; exit 1; }
 
 apk="$(mktemp -d)/NearSky.apk"
-echo "Downloading the latest build…"
-curl -fL --progress-bar -o "$apk" "$URL"
+echo "Downloading the latest build..."
+curl -fL --progress-bar -o "${apk}" "$URL"
 
-echo "Connecting to the TV at $TV…"
-adb connect "$TV" >/dev/null
-adb -s "$TV" get-state >/dev/null 2>&1 || {
-  echo "Can't reach the TV at $TV. Check it is on (or in standby) and on the same Wi-Fi."
+echo "Connecting to the TV at ${TV}..."
+adb connect "${TV}" >/dev/null
+adb -s "${TV}" get-state >/dev/null 2>&1 || {
+  echo "Can't reach the TV at ${TV}. Check it is on (or in standby) and on the same Wi-Fi."
   exit 1
 }
 
-echo "Installing…"
-if ! out="$(adb -s "$TV" install -r "$apk" 2>&1)"; then
+echo "Installing..."
+if ! out="$(adb -s "${TV}" install -r "${apk}" 2>&1)"; then
   if grep -q -e INSTALL_FAILED_UPDATE_INCOMPATIBLE -e "signatures do not match" <<<"$out"; then
     echo "Different signing key: removing the old NearSky first (this clears its settings)."
-    adb -s "$TV" uninstall "$PACKAGE" >/dev/null
-    adb -s "$TV" install "$apk"
+    adb -s "${TV}" uninstall "$PACKAGE" >/dev/null
+    adb -s "${TV}" install "${apk}"
   else
     echo "$out"
     exit 1
   fi
 fi
 
-adb -s "$TV" shell am start -n "$PACKAGE/.MainActivity" >/dev/null
-version="$(adb -s "$TV" shell dumpsys package "$PACKAGE" | grep -m1 -o 'versionName=[^ ]*' || true)"
+adb -s "${TV}" shell am start -n "$PACKAGE/.MainActivity" >/dev/null
+version="$(adb -s "${TV}" shell dumpsys package "$PACKAGE" | grep -m1 -o 'versionName=[^ ]*' || true)"
 echo "Done: NearSky ${version#versionName=} is open on the TV. Check the footer for the build commit."
